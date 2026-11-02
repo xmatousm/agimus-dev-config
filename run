@@ -24,12 +24,14 @@ RSUFF="_kuka"
 RNAME="lbr"  # robot name used as ROS namespace
 WSUFF=""  # workplace setup suffix
 XOPT=""  # extra option for a task
+DEBUG=0
 
 HELP_OPTIONS='
     -rviz -gz-headless -use-aux -on-aux -hw -f[ranka] -k[uka]
     -1 -2  ... selects particular workplace (suffix and tool)
     -x=..  ... additional arguments for particular task
-    -d     ... debug mode of launch files'
+    -d     ... debug mode of launch files
+    -D, -DD  ... debug mode of nodes'
 
 # parse options
 for arg in "${@}"; do
@@ -85,6 +87,14 @@ for arg in "${@}"; do
 
         -d)
             LAUNCH_OPTS+=("-d")
+            ;;
+
+        -D)
+            DEBUG=1
+            ;;
+
+        -DD)
+            DEBUG=2
             ;;
 
         *)
@@ -323,6 +333,10 @@ case "$cmd" in
 
         if [ "$HW" == "0" ]; then
             OPTS+=(simulate:=agimus_demos_common_kuka:config/kuka/image${WSUFF}.png)
+        fi
+
+        if [ "$DEBUG" -gt 0 ]; then
+            OPTS+=(debug_cardboard:=true)
         fi
         ;;
 
