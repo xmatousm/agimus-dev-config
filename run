@@ -203,7 +203,7 @@ case "$cmd" in
 
     home0 | home1 | home2 | home3 | zero)
         PKG=agimus_demo_00_${RID}_controller
-        OPTS+=(preset:=${cmd})
+        OPTS+=(preset:="${cmd}")
         ;;
 
     0)
@@ -286,16 +286,16 @@ case "$cmd" in
 
         if [ -z "$XOPT" ]; then XOPT=1; fi
 
-        OPTS+=(template:=agimus_cardboard:templates/template_$XOPT.yml)
+        OPTS+=(template:="agimus_cardboard:templates/template_$XOPT.yml")
 
-        OPTS+=(detector:=agimus_demos_common_kuka:config/kuka/detector${WSUFF}.yaml)
-        OPTS+=(calib_cam:=agimus_demos_common_kuka:config/kuka/calib_cam${WSUFF}.yaml)
-        OPTS+=(calib_robot:=agimus_demos_common_kuka:config/kuka/calib_robot${WSUFF}.yaml)
+        OPTS+=(detector:="agimus_demos_common_kuka:config/kuka/detector${WSUFF}.yaml")
+        OPTS+=(calib_cam:="agimus_demos_common_kuka:config/kuka/calib_cam${WSUFF}.yaml")
+        OPTS+=(calib_robot:="agimus_demos_common_kuka:config/kuka/calib_robot${WSUFF}.yaml")
 
-        OPTS+=(mask:=agimus_demos_common_kuka:config/kuka/mask${WSUFF}.png)
+        OPTS+=(mask:="agimus_demos_common_kuka:config/kuka/mask${WSUFF}.png")
 
         if [ "$HW" == "0" ]; then
-            OPTS+=(simulate:=agimus_demos_common_kuka:config/kuka/image${WSUFF}.png)
+            OPTS+=(simulate:="agimus_demos_common_kuka:config/kuka/image${WSUFF}.png")
         fi
         ;;
 
@@ -305,16 +305,16 @@ case "$cmd" in
 
         if [ -z "$XOPT" ]; then XOPT=1; fi
 
-        OPTS+=(template:=agimus_cardboard:templates/template_$XOPT.yml)
+        OPTS+=(template:="agimus_cardboard:templates/template_$XOPT.yml")
 
-        OPTS+=(detector:=agimus_demos_common_kuka:config/kuka/detector${WSUFF}.yaml)
-        OPTS+=(calib_cam:=agimus_demos_common_kuka:config/kuka/calib_cam${WSUFF}.yaml)
-        OPTS+=(calib_robot:=agimus_demos_common_kuka:config/kuka/calib_robot${WSUFF}.yaml)
+        OPTS+=(detector:="agimus_demos_common_kuka:config/kuka/detector${WSUFF}.yaml")
+        OPTS+=(calib_cam:="agimus_demos_common_kuka:config/kuka/calib_cam${WSUFF}.yaml")
+        OPTS+=(calib_robot:="agimus_demos_common_kuka:config/kuka/calib_robot${WSUFF}.yaml")
 
-        OPTS+=(mask:=agimus_demos_common_kuka:config/kuka/mask${WSUFF}.png)
+        OPTS+=(mask:="agimus_demos_common_kuka:config/kuka/mask${WSUFF}.png")
 
         if [ "$HW" == "0" ]; then
-            OPTS+=(simulate:=agimus_demos_common_kuka:config/kuka/image${WSUFF}.png)
+            OPTS+=(simulate:="agimus_demos_common_kuka:config/kuka/image${WSUFF}.png")
         fi
        ;;
 
@@ -325,14 +325,14 @@ case "$cmd" in
 
         if [ -z "$XOPT" ]; then XOPT=B_1; fi
 
-        OPTS+=(template:=agimus_cardboard:templates/template_$XOPT.yml)
+        OPTS+=(template:="agimus_cardboard:templates/template_$XOPT.yml")
 
-        OPTS+=(detector:=agimus_demos_common_kuka:config/kuka/detector${WSUFF}.yaml)
-        OPTS+=(calib_cam:=agimus_demos_common_kuka:config/kuka/calib_cam${WSUFF}.yaml)
-        OPTS+=(calib_robot:=agimus_demos_common_kuka:config/kuka/calib_robot${WSUFF}.yaml)
+        OPTS+=(detector:="agimus_demos_common_kuka:config/kuka/detector${WSUFF}.yaml")
+        OPTS+=(calib_cam:="agimus_demos_common_kuka:config/kuka/calib_cam${WSUFF}.yaml")
+        OPTS+=(calib_robot:="agimus_demos_common_kuka:config/kuka/calib_robot${WSUFF}.yaml")
 
         if [ "$HW" == "0" ]; then
-            OPTS+=(simulate:=agimus_demos_common_kuka:config/kuka/image${WSUFF}.png)
+            OPTS+=(simulate:="agimus_demos_common_kuka:config/kuka/image${WSUFF}.png")
         fi
 
         if [ "$DEBUG" -gt 0 ]; then
@@ -346,18 +346,17 @@ case "$cmd" in
         OPTS+=(gripper_eth:=192.168.100.31)
 
         OPTS+=(template:=none)
-        OPTS+=(detector:=agimus_demos_common_kuka:config/kuka/detector${WSUFF}.yaml)
-        OPTS+=(calib_cam:=agimus_demos_common_kuka:config/kuka/calib_cam${WSUFF}.yaml)
-        OPTS+=(calib_robot:=agimus_demos_common_kuka:config/kuka/calib_robot${WSUFF}.yaml)
+        OPTS+=(detector:="agimus_demos_common_kuka:config/kuka/detector${WSUFF}.yaml")
+        OPTS+=(calib_cam:="agimus_demos_common_kuka:config/kuka/calib_cam${WSUFF}.yaml")
+        OPTS+=(calib_robot:="agimus_demos_common_kuka:config/kuka/calib_robot${WSUFF}.yaml")
 
         if [ "$HW" == "0" ]; then
-            OPTS+=(simulate:=agimus_demos_common_kuka:config/kuka/image${WSUFF}.png)
+            OPTS+=(simulate:="agimus_demos_common_kuka:config/kuka/image${WSUFF}.png")
         fi
         ;;
 
-
     *)
-        echo "Unknown command $cmd; known optons:$HELP_OPTIONS"
+        echo "Unknown command $cmd; known options:$HELP_OPTIONS"
         echo "  and commands:"
         echo "    ${CMDS1[*]}"
         echo "    ${CMDS2[*]}"
@@ -374,7 +373,7 @@ case "$cmd" in
         echo "    Cardboard detection, workplace 2, template 1"
         echo "        run 14 -hw -2 -x:1"
         echo
-        echo "    Cardboard picking, workplace 2, template 1"
+        echo "    Cardboard cutting, workplace 2, template 1"
         echo "        run 15 -hw -use-aux -2 -x:1"
         echo
         echo "    Cardboard insertion, workplace 1, template B_1"
