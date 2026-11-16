@@ -299,6 +299,26 @@ case "$cmd" in
         fi
         ;;
 
+    14h)
+        PKG=agimus_demo_14_cardboard_detect${RSUFF}
+        OPTS+=(camera_embedded:=true)
+        OPTS+=(pose_client:=true)
+
+        if [ -z "$XOPT" ]; then XOPT=1; fi
+
+        OPTS+=(template:="agimus_cardboard:templates/template_$XOPT.yml")
+
+        OPTS+=(detector:="agimus_demos_common_kuka:config/kuka/detector${WSUFF}.yaml")
+        OPTS+=(calib_cam:="agimus_demos_common_kuka:config/kuka/calib_cam${WSUFF}.yaml")
+        OPTS+=(calib_robot:="agimus_demos_common_kuka:config/kuka/calib_robot${WSUFF}.yaml")
+
+        OPTS+=(mask:="agimus_demos_common_kuka:config/kuka/mask${WSUFF}.png")
+
+        if [ "$HW" == "0" ]; then
+            OPTS+=(simulate:="agimus_demos_common_kuka:config/kuka/image${WSUFF}.png")
+        fi
+        ;;
+
     15)
         PKG=agimus_demo_15_cardboard${RSUFF}
         OPTS+=(camera_embedded:=true)
@@ -334,6 +354,25 @@ case "$cmd" in
         if [ "$HW" == "0" ]; then
             OPTS+=(simulate:="agimus_demos_common_kuka:config/kuka/image${WSUFF}.png")
         fi
+
+        if [ "$DEBUG" -gt 0 ]; then
+            OPTS+=(debug_cardboard:=true)
+        fi
+        ;;
+
+    16h)
+        PKG=agimus_demo_16_cardboard_insert${RSUFF}
+        OPTS+=(pose_client:=true)
+        OPTS+=(camera_embedded:=true)
+        OPTS+=(gripper_eth:=192.168.100.31)
+
+        if [ -z "$XOPT" ]; then XOPT=B_1; fi
+
+        OPTS+=(template:="agimus_cardboard:templates/template_$XOPT.yml")
+
+        OPTS+=(detector:="agimus_demos_common_kuka:config/kuka/detector${WSUFF}.yaml")
+        OPTS+=(calib_cam:="agimus_demos_common_kuka:config/kuka/calib_cam${WSUFF}.yaml")
+        OPTS+=(calib_robot:="agimus_demos_common_kuka:config/kuka/calib_robot${WSUFF}.yaml")
 
         if [ "$DEBUG" -gt 0 ]; then
             OPTS+=(debug_cardboard:=true)
