@@ -296,6 +296,7 @@ case "$cmd" in
 
         if [ "$HW" == "0" ]; then
             OPTS+=(simulate:="agimus_demos_common_kuka:config/kuka/image${WSUFF}.png")
+            OPTS+=("use_gazebo:=false")  # gazebo not run, so we need hw time
         fi
         ;;
 
@@ -316,6 +317,7 @@ case "$cmd" in
 
         if [ "$HW" == "0" ]; then
             OPTS+=(simulate:="agimus_demos_common_kuka:config/kuka/image${WSUFF}.png")
+            OPTS+=("use_gazebo:=false")  # gazebo not run, so we need hw time
         fi
         ;;
 
