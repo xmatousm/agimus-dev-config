@@ -1,13 +1,14 @@
 # Agimus demos on KUKA robots in RMP laboratory
 
 A docker image is prepared for running the demos. Demo commands are executed
-using the script `~/run` inside running docker container. Usually two-computer
-setup is needed, the main computer running high-level tasks of a particular demo
-and auxiliary computer running the 1kHz controller loop. 
+**inside running docker container**. Usually two-computer setup is needed: the
+main **demo computer** is running a high-level tasks of a particular demo
+(image processing, planning, and MPC loop at 100 Hz), and the **auxiliary (RT)
+computer** is running the 1kHz controller loop. 
 
-### Starting / running docker containers
+## Starting / running docker containers
 
-On an auxiliary (RT) computer:  
+On the auxiliary (RT) computer:  
 
 ```shell
   cd agimus-dev-config/rt
@@ -18,7 +19,7 @@ On an auxiliary (RT) computer:
   ./x1  # starts and enters already created container
 ```
 
-On a demo computer:
+On the demo computer:
 
 ```shell
   cd agimus-dev-config/demo
@@ -27,36 +28,60 @@ On a demo computer:
   ./x1  # starts and enters already created container
 ```
 
-The following tasks are all run inside the docker container.
+
+## Starting KUKA Java Sunrise program on the robot
+
+TBA
 
 
-### Predefined home position
+## Tasks
 
-- run directly on the demo computer
-- task `home0` (robot is straight up) to `home3` (robot is bent down)
-- workplace selection: `-1` or `-2`
-- before running the cardboard demos, robot should be in `home2` position.
+All tasks are executed using the script `~/run` inside the running docker
+container(s). 
 
-`./run -home2 -hw -1`
-    
 
-### Cardboard templates
+#### Common options
+
+- `-1`, `-2` - selects a particular workplace (robot and tool)
+- `-x:...` - additional option(s) for a particular task
+- `-use-aux` - the demo uses the auxiliary computer (started separately);
+    without this, everything is run on a single computer, but 1kHz loop is
+    usually not working properly due to high CPU load 
+- `-hw` - run on the hardware robot; without this option a simulation is 
+    started (which does not work for some demos) 
+- `-rviz` - start rviz
+- `-d` - debug mode of launch files
+- `-D`, `-DD` - debug mode of nodes
+
+
+#### Options for cardboard detection
 
 - argument `-x:<template_id>`
 - templates for cutting : `1`, `2`, `3`, etc.
 - templates for insertion: `B_1`, `B_2`, etc. 
 
 
-### Launch on aux computer 
+### Predefined home position
 
+- run on the single (demo or aux) computer only
+- task `home0` (robot is straight up) to `home3` (robot is bent down)
+- workplace selection: `-1` or `-2`
+- **before running the cardboard demos, robot should be in `home2` position**.
+
+`./run -home2 -hw -1`
+
+
+### Aux: 1kHz controller loop 
+
+- on the aux computer
 - workplace selection: `-1` or `-2`
 
 - `./run aux -hw -1`
 
 
-### Task 14: Cardboard detection
+### Task 14: Cardboard and parts detection
 
-- on the demo computer
+- on the demo computer only
 - workplace selection: `-1` or `-2`
 - cardboard template selection: `-x:<template_id>`
 
@@ -72,7 +97,7 @@ The following tasks are all run inside the docker container.
 `./run 15 -hw -use-aux -2 -x:1`
 
 
-### Task 16: Cardboard insertion
+### Task 16: Plastic parts insertion into cardboard
  
 - on the demo computer, an aux computer should be used: `-use-aux`
 - workplace selection: `-1`
